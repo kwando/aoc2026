@@ -7,10 +7,12 @@ import gleam/list
 import gleam/order
 import gleam/pair
 import gleam/string
+import pocket_watch
 import simplifile
 import utils
 
 pub fn main() {
+  use <- pocket_watch.simple("2pt")
   let assert [path, ..] = argv.load().arguments
   let assert Ok(input) = simplifile.read(path)
   let input = parse(input)
@@ -31,7 +33,7 @@ fn solve(input: List(#(Int, Int)), compare) {
   |> list.sort(fn(a, b) { compare(b.1, a.1) })
   |> list.take(3)
   |> list.map(pair.first)
-  |> list.fold(1, int.multiply)
+  |> int.product
 }
 
 pub type ParseResult =
