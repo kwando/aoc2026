@@ -1,0 +1,6 @@
+*.beam
+*.ez
+/build
+erl_crash.dump
+answers.toml
+input/**/input.txt
