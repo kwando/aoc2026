@@ -41,7 +41,7 @@ pub type ParseResult =
 
 pub fn parse(input: String) -> ParseResult {
   input
-  |> utils.list_of_ints("\n")
+  |> utils.list_of_ints()
   |> utils.frequencies_by(function.identity)
   |> dict.to_list
 }
